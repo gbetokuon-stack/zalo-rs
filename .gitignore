@@ -1,0 +1,30 @@
+# Rust build outputs
+/target/
+**/*.rs.bk
+
+# Logs & temporary files
+*.log
+*.tmp
+*.swp
+*.swo
+*~
+
+# Local profiles, cache, and debug artifacts
+profile/
+profiles/
+.zalo-rs/
+zalo-profile/
+webview-data/
+cache/
+artifacts/
+screenshots/
+*.png
+*.jpg
+*.jpeg
+*.webp
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

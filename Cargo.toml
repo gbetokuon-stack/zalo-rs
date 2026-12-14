@@ -1,0 +1,32 @@
+[package]
+name = "zalo-rs"
+version = "0.1.0"
+edition = "2024"
+description = "Lightweight cross-platform Zalo desktop client in Rust (Linux GTK4/WebKit6 & Windows WebView2) with Discord-inspired dark theme"
+license = "MIT"
+
+[dependencies]
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+toml = "1"
+dirs = "7.0"
+open = "5.4"
+notify-rust = "4.19"
+url = "2.5"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+gtk4 = { version = "0.11", features = ["v4_14"] }
+webkit6 = { version = "0.6", features = ["v2_44"] }
+ksni = { version = "0.3", default-features = false, features = ["blocking", "async-io"] }
+
+[target.'cfg(target_os = "windows")'.dependencies]
+tao = "0.38"
+wry = "0.58"
+tray-icon = { version = "0.28", default-features = false, features = ["muda-common-controls-v6"] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true
+panic = "abort"

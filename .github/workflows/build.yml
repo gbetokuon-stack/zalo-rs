@@ -1,0 +1,58 @@
+name: Build Cross-Platform (Linux & Windows)
+
+on:
+  push:
+    branches: [main, master]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  linux:
+    name: Linux (x86_64 GTK4 + WebKit6)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Install Linux GTK4 & WebKitGTK 6.0 deps
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libgtk-4-dev libwebkitgtk-6.0-dev libsoup-3.0-dev pkg-config
+      - name: Run tests
+        run: cargo test --locked
+      - name: Build release binary
+        run: cargo build --release --locked
+      - name: Package Linux tarball
+        run: |
+          mkdir -p dist/zalo-rs-linux-x86_64
+          cp target/release/zalo-rs dist/zalo-rs-linux-x86_64/
+          cp assets/zalo-rs.desktop assets/zalo-rs.svg README.md dist/zalo-rs-linux-x86_64/
+          tar -C dist -czf zalo-rs-linux-x86_64.tar.gz zalo-rs-linux-x86_64
+      - uses: actions/upload-artifact@v4
+        with:
+          name: zalo-rs-linux-x86_64
+          path: zalo-rs-linux-x86_64.tar.gz
+
+  windows:
+    name: Windows (x86_64 WebView2)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Run tests
+        run: cargo test --locked
+      - name: Build release binary
+        run: cargo build --release --locked
+      - name: Package Windows zip
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path dist/zalo-rs-windows-x86_64
+          Copy-Item target/release/zalo-rs.exe dist/zalo-rs-windows-x86_64/
+          Copy-Item README.md dist/zalo-rs-windows-x86_64/
+          Compress-Archive -Path dist/zalo-rs-windows-x86_64/* -DestinationPath zalo-rs-windows-x86_64.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: zalo-rs-windows-x86_64
+          path: zalo-rs-windows-x86_64.zip

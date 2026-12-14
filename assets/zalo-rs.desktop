@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=Zalo-RS
+Comment=Lightweight Rust Desktop Client for Zalo with Discord Dark Theme
+Exec=zalo-rs
+Icon=zalo-rs
+Terminal=false
+Type=Application
+Categories=Network;InstantMessaging;Chat;
+StartupWMClass=io.github.zalors.ZaloRS
+Keywords=Zalo;Chat;Messaging;
